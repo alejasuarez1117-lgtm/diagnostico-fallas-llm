@@ -1,0 +1,11 @@
+Manual de Diagnóstico de Fallas Industriales
+
+Problemas comunes en CNC:
+- El motor del eje X hace ruido y pierde posición: revisar acoplamientos, drivers y sensores.
+- Sobrecalentamiento del spindle: verificar refrigeración y lubricación.
+
+Problemas en Bandas Transportadoras:
+- Se detiene intermitentemente: revisar sensores de velocidad, tensión de la banda y motor.
+
+Problemas en Robots Colaborativos:
+- Error E-STOP sin obstáculo: revisar sensores de seguridad, cableado y configuración de software. 
