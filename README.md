@@ -214,15 +214,6 @@ El proyecto usa **DeepEval** con el paradigma *LLM as a Judge* para evaluar la c
 
 El trazado completo de experimentos se registra en **Opik** (`diagnostico-fallas-corte1`).
 
----
-
-## 🔭 Trabajo Futuro
-
-- [ ] Integrar GPU para reducir latencias de inferencia
-- [ ] Ampliar base de manuales técnicos
-- [ ] Comparación sistemática entre `qwen2.5` y `llama3.1` en métricas RAG
-- [ ] Exportar reportes de diagnóstico en PDF
-- [ ] Autenticación de usuarios y registro de historial persistente
 
 ---
 
