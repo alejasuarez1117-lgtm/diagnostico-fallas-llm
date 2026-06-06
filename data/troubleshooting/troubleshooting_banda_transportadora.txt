@@ -1,0 +1,196 @@
+GUÍA DE TROUBLESHOOTING — BANDAS TRANSPORTADORAS
+Aplicable a: Bandas planas, bandas modulares, transportadores de rodillos
+Versión: 2024
+
+================================================================================
+SECCIÓN 1: PROBLEMAS DE ALINEACIÓN
+================================================================================
+
+PROBLEMA: BANDA SE DESPLAZA HACIA UN LADO
+Síntomas: La banda se corre hacia la izquierda o derecha durante operación
+Causas:
+  1. Rodillos de retorno desalineados
+  2. Tambor de cola no perpendicular al eje de la banda
+  3. Carga asimétrica sobre la banda
+  4. Banda con deformación permanente
+  5. Estructura del transportador torcida
+Diagnóstico:
+  1. Observar dirección del desplazamiento — la banda se mueve hacia el lado tenso
+  2. Verificar alineación del tambor de cola con escuadra y cinta métrica
+  3. Verificar alineación de rodillos con nivel de burbuja
+  4. Verificar distribución de la carga — debe ser centrada
+  5. Medir diferencia de tensión entre ambos lados con tensiómetro
+Procedimiento de corrección:
+  1. Si se desplaza a la derecha: ajustar tornillo de tensión del lado derecho (tensionar)
+  2. Ajustar de a 1/4 de vuelta y observar 3 ciclos completos antes de nuevo ajuste
+  3. Verificar paralelismo de tambores con cinta métrica (diferencia máx 1mm/m)
+  4. Si persiste: verificar estructura con nivel de precisión
+
+PROBLEMA: BANDA SE DESALINEA SOLO EN ZONA DE CARGA
+Síntomas: Banda centrada en vacío pero se desplaza con carga
+Causas:
+  1. Punto de carga descentrado
+  2. Material cae con ángulo lateral
+  3. Rodillos de impacto desgastados
+Solución:
+  1. Centrar el punto de carga sobre el eje longitudinal de la banda
+  2. Instalar guías laterales en zona de carga
+  3. Reemplazar rodillos de impacto desgastados
+
+================================================================================
+SECCIÓN 2: PROBLEMAS DE DESLIZAMIENTO
+================================================================================
+
+PROBLEMA: BANDA DESLIZA EN EL TAMBOR MOTRIZ
+Síntomas: Olor a quemado, ruido chirriante, velocidad irregular de la banda
+Causas:
+  1. Tensión insuficiente de la banda
+  2. Tambor motriz con aceite o grasa
+  3. Tambor motriz desgastado — diámetro reducido
+  4. Carga excesiva sobre la banda
+  5. Humedad excesiva en el ambiente
+Diagnóstico:
+  1. Verificar tensión con tensiómetro (deflexión máx 2% del tramo libre)
+  2. Inspeccionar superficie del tambor — debe estar limpia y rugosa
+  3. Medir diámetro del tambor con calibrador (comparar con valor nominal)
+  4. Verificar que la carga no excede la capacidad nominal
+Solución:
+  1. Aumentar tensión ajustando tornillos de tensión (igual en ambos lados)
+  2. Limpiar tambor con desengrasante industrial
+  3. Si tambor desgastado: revestir con goma antideslizante o reemplazar
+  4. Reducir carga o aumentar potencia del motor
+
+PROBLEMA: BANDA SE DETIENE INTERMITENTEMENTE SIN ALARMA
+Síntomas: La banda para y arranca sola, sin error en el panel
+Causas:
+  1. Variador de frecuencia con protección térmica activada
+  2. Sobrecarga intermitente por material atascado
+  3. Sensor de velocidad defectuoso
+  4. Conexiones eléctricas flojas
+  5. Rodillo de retorno bloqueado intermitentemente
+Diagnóstico:
+  1. Verificar temperatura del variador (máx 40°C en la superficie)
+  2. Revisar log del variador — buscar código de falla guardado
+  3. Inspeccionar todos los rodillos manualmente — girar a mano buscando bloqueos
+  4. Verificar conexiones en el tablero eléctrico
+  5. Medir corriente del motor con pinza amperimétrica
+Solución:
+  1. Limpiar filtros del variador y mejorar ventilación
+  2. Eliminar material acumulado en rodillos bloqueados
+  3. Apretar conexiones flojas (par 2-4 Nm según calibre)
+
+================================================================================
+SECCIÓN 3: PROBLEMAS DE DESGASTE
+================================================================================
+
+PROBLEMA: DESGASTE PREMATURO DE LA BANDA
+Síntomas: Cortes, grietas o desgaste excesivo en la banda
+Causas:
+  1. Material abrasivo sin protección adecuada
+  2. Bordes cortantes en estructura del transportador
+  3. Tensión excesiva de la banda
+  4. Temperatura del material transportado muy alta
+  5. Rodillos con bordes afilados por desgaste irregular
+Diagnóstico:
+  1. Inspeccionar visualmente toda la longitud de la banda
+  2. Medir espesor de la banda con calibrador (alerta si < 70% del nominal)
+  3. Identificar zona de mayor desgaste — indica origen del problema
+  4. Verificar temperatura del material con termómetro infrarrojo
+  5. Revisar todos los rodillos buscando bordes afilados
+Solución:
+  1. Instalar revestimiento antidesgaste en zona de carga
+  2. Eliminar bordes cortantes con amoladora y pintar con pintura epoxi
+  3. Reducir tensión de la banda al mínimo funcional
+  4. Reemplazar rodillos con bordes afilados
+
+PROBLEMA: RODAMIENTO DE RODILLO CON RUIDO EXCESIVO
+Síntomas: Ruido metálico o chirriante en zona de rodillos
+Causas:
+  1. Rodamiento sin lubricación
+  2. Rodamiento contaminado con polvo o agua
+  3. Rodamiento con pista dañada
+  4. Rodillo desbalanceado
+Diagnóstico:
+  1. Localizar rodillo con ruido pasando la mano cerca (precaución — no tocar en movimiento)
+  2. Detener la banda y girar el rodillo manualmente — sentir resistencia o vibración
+  3. Verificar temperatura del rodillo con termómetro infrarrojo (>70°C = falla)
+Solución:
+  1. Relubricar rodamiento con engrasador (grasa Molykote BR2)
+  2. Si persiste: reemplazar rodillo completo
+  3. Costo rodillo estándar: $15-$80 USD según diámetro y longitud
+
+================================================================================
+SECCIÓN 4: PROBLEMAS ELÉCTRICOS
+================================================================================
+
+PROBLEMA: MOTOR NO ARRANCA
+Síntomas: Motor no gira al dar orden de marcha
+Causas:
+  1. Protección térmica del motor activada
+  2. Fusibles fundidos
+  3. Contactor principal defectuoso
+  4. Fallo en variador de frecuencia
+  5. Bloqueo mecánico en el reductor
+Diagnóstico:
+  1. Verificar temperatura del motor con termómetro (dejar enfriar si > 80°C)
+  2. Verificar fusibles con multímetro (continuidad)
+  3. Verificar LEDs del variador — consultar manual para código de error
+  4. Intentar girar el eje del motor manualmente — no debe estar bloqueado
+  5. Verificar voltaje en bornes del motor (debe ser el nominal ±5%)
+Solución:
+  1. Esperar enfriamiento del motor (20-30 minutos)
+  2. Reemplazar fusibles del calibre correcto
+  3. Resetear variador según manual del fabricante
+  4. Si motor bloqueado: revisar reductor y acoplamiento
+
+PROBLEMA: VARIADOR DE FRECUENCIA — CÓDIGOS DE FALLA COMUNES
+Falla OC (Overcurrent — Sobrecorriente):
+  Causa: Carga excesiva, cortocircuito, aceleración muy rápida
+  Solución: Reducir carga, verificar motor, aumentar tiempo de rampa
+
+Falla OV (Overvoltage — Sobrevoltaje):
+  Causa: Desaceleración muy rápida, voltaje de red alto
+  Solución: Aumentar tiempo de rampa de frenado, verificar red eléctrica
+
+Falla UV (Undervoltage — Bajo voltaje):
+  Causa: Caída de tensión en la red, fallo en fuente
+  Solución: Verificar alimentación eléctrica, revisar conexiones
+
+Falla OH (Overheat — Sobretemperatura):
+  Causa: Temperatura ambiente alta, filtros tapados
+  Solución: Limpiar filtros, mejorar ventilación del tablero
+
+================================================================================
+SECCIÓN 5: MANTENIMIENTO PREVENTIVO
+================================================================================
+
+DIARIO:
+  - Inspección visual de la banda — buscar cortes, grietas, objetos extraños
+  - Verificar alineación de la banda
+  - Limpiar material derramado bajo la banda
+  - Verificar funcionamiento de los raspadores
+
+SEMANAL:
+  - Verificar tensión de la banda
+  - Inspeccionar rodillos de retorno — girar manualmente
+  - Verificar nivel de aceite del reductor
+  - Limpiar fotoceldas y sensores
+
+MENSUAL:
+  - Lubricar rodamientos de rodillos (grasa Molykote BR2)
+  - Verificar alineación de tambores
+  - Revisar estado del revestimiento del tambor motriz
+  - Verificar conexiones eléctricas en el tablero
+
+SEMESTRAL:
+  - Cambio de aceite del reductor (aceite ISO VG 220)
+  - Inspección completa de la banda — medir espesor
+  - Verificar estado de los raspadores — reemplazar si desgaste > 50%
+  - Calibración de sensores de nivel y velocidad
+
+ANUAL:
+  - Reemplazar rodillos con desgaste excesivo
+  - Verificar alineación estructural completa
+  - Prueba de carga al 100% con medición de consumo eléctrico
+  - Revisión general de la instalación eléctrica
+

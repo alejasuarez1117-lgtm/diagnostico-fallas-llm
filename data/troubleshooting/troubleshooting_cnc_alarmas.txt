@@ -1,0 +1,206 @@
+GUÍA DE TROUBLESHOOTING — MÁQUINAS CNC
+Aplicable a: Haas VF-2, Fresadoras CNC, Centros de Mecanizado
+Versión: 2024
+
+================================================================================
+SECCIÓN 1: ALARMAS DE EJE Y SERVO
+================================================================================
+
+ALARMA: SERVO ERROR — EJE X/Y/Z
+Código: 102, 103, 104
+Descripción: Error de seguimiento excesivo en el eje indicado
+Causas probables:
+  1. Encoder dañado o con suciedad
+  2. Cable del encoder flojo o roto
+  3. Motor servo sobrecalentado
+  4. Parámetros de ganancia incorrectos
+  5. Carga mecánica excesiva (guías sucias o sin lubricación)
+Procedimiento de diagnóstico:
+  1. Verificar temperatura del motor con termómetro infrarrojo (máx 80°C)
+  2. Revisar conexiones del encoder — limpiar con aire comprimido
+  3. Medir resistencia del cable del encoder (debe ser < 1 ohm)
+  4. Lubricar guías lineales con grasa SKF LGMT2
+  5. Verificar parámetro P0 (ganancia proporcional) en el drive
+Herramientas: Multímetro, termómetro infrarrojo, aire comprimido
+Protocolo LOTO: Desconectar alimentación principal antes de revisar cables
+
+ALARMA: MOTOR OVERLOAD — EJE X
+Código: 120
+Descripción: Sobrecarga térmica en motor del eje X
+Causas probables:
+  1. Avance de mecanizado demasiado alto
+  2. Herramienta de corte desgastada
+  3. Material de trabajo más duro de lo programado
+  4. Guías lineales sin lubricación
+  5. Rodamiento del husillo desgastado
+Procedimiento de diagnóstico:
+  1. Verificar parámetros de corte (Vc, fz, ap)
+  2. Inspeccionar herramienta — sustituir si desgaste > 0.3mm en flanco
+  3. Revisar nivel de aceite de la unidad de lubricación
+  4. Escuchar ruido inusual en guías durante movimiento manual
+  5. Medir corriente del motor (debe ser < 80% de la nominal)
+Herramientas: Pinza amperimétrica, micrómetro para herramientas
+Tiempo estimado de reparación: 1-3 horas
+
+ALARMA: ENCODER FEEDBACK FAULT
+Código: 115
+Descripción: Señal de encoder fuera de rango o perdida
+Causas probables:
+  1. Encoder contaminado con refrigerante
+  2. Cable encoder pinzado por movimiento de eje
+  3. Encoder dañado por impacto
+  4. Interferencia electromagnética
+Procedimiento de diagnóstico:
+  1. Desconectar y reconectar conector del encoder
+  2. Verificar continuidad del cable con multímetro
+  3. Limpiar encoder con alcohol isopropílico
+  4. Verificar apantallamiento del cable
+  5. Si persiste — sustituir encoder
+Costo aproximado encoder: $150-$400 USD según modelo
+
+================================================================================
+SECCIÓN 2: ALARMAS DEL HUSILLO
+================================================================================
+
+ALARMA: SPINDLE OVERLOAD
+Código: 131
+Descripción: Sobrecarga en el motor del husillo principal
+Causas probables:
+  1. Profundidad de corte excesiva
+  2. Herramienta desgastada o rota
+  3. Material de trabajo incorrecto
+  4. Rodamientos del husillo dañados
+  5. Tensor de la correa del husillo flojo
+Procedimiento de diagnóstico:
+  1. Reducir parámetros de corte 20% y probar
+  2. Verificar estado visual de la herramienta
+  3. Escuchar vibración en el husillo a 1000 RPM en vacío
+  4. Medir temperatura del husillo (máx 65°C en operación)
+  5. Verificar tensión de correa (deflexión máx 10mm con 5kg de fuerza)
+Protocolo de seguridad: No operar el husillo sin la cubierta de protección instalada
+
+ALARMA: SPINDLE ORIENT FAULT
+Código: 135
+Descripción: El husillo no puede encontrar la posición de orientación
+Causas probables:
+  1. Sensor de orientación sucio o dañado
+  2. Disco de orientación suelto
+  3. Parámetro de posición de orientación incorrecto
+Procedimiento:
+  1. Limpiar sensor de orientación con alcohol
+  2. Verificar tornillos del disco de orientación (par 12 Nm)
+  3. Ajustar parámetro de orientación en el CNC
+
+ALARMA: SPINDLE OVERTEMPERATURE
+Código: 140
+Descripción: Temperatura del husillo supera el límite permitido (70°C)
+Causas probables:
+  1. Sistema de refrigeración del husillo bloqueado
+  2. Filtro del refrigerante tapado
+  3. Bomba de refrigeración defectuosa
+  4. Rodamientos del husillo desgastados
+  5. Ventilación del armario eléctrico bloqueada
+Procedimiento de diagnóstico:
+  1. Verificar nivel y flujo del refrigerante del husillo
+  2. Limpiar filtro del refrigerante (cada 500 horas de operación)
+  3. Medir temperatura ambiente del taller (máx 40°C)
+  4. Revisar ventiladores del armario eléctrico
+  5. Dejar enfriar 30 minutos antes de reiniciar
+Mantenimiento preventivo: Cambiar rodamientos del husillo cada 10,000 horas
+
+================================================================================
+SECCIÓN 3: ALARMAS ELÉCTRICAS
+================================================================================
+
+ALARMA: LOW VOLTAGE FAULT
+Código: 200
+Descripción: Voltaje de la línea por debajo del mínimo requerido
+Valores nominales: 220V ±10% (198V - 242V)
+Causas probables:
+  1. Caída de tensión en la instalación eléctrica
+  2. Transformador sobrecargado
+  3. Conexiones flojas en el tablero principal
+Procedimiento:
+  1. Medir voltaje en entrada de la máquina con multímetro
+  2. Verificar apriete de conexiones en tablero (torque 4-6 Nm)
+  3. Comprobar calibre del cable de alimentación
+  4. Contactar al proveedor eléctrico si voltaje < 198V
+
+ALARMA: EMERGENCY STOP ACTIVATED
+Código: 101
+Descripción: Paro de emergencia activado
+Causas probables:
+  1. Botón E-STOP presionado manualmente
+  2. Puerta de seguridad abierta durante operación
+  3. Cable del circuito E-STOP roto
+  4. Fallo en módulo de seguridad
+Procedimiento:
+  1. Verificar estado de todos los botones E-STOP — deben estar liberados
+  2. Verificar que todas las puertas están cerradas
+  3. Revisar continuidad del circuito E-STOP con multímetro
+  4. Verificar LEDs del módulo de seguridad Pilz/Siemens
+  5. Reset: girar botón E-STOP y presionar RESET en el panel
+
+================================================================================
+SECCIÓN 4: PROBLEMAS MECÁNICOS COMUNES
+================================================================================
+
+PROBLEMA: RUIDO METÁLICO EN EJE X DURANTE MOVIMIENTO
+Síntomas: Ruido intermitente, pérdida de posición, vibración
+Causas probables:
+  1. Rodamiento de guía lineal desgastado (vida útil ~20,000 km)
+  2. Tornillo de bolas con holgura excesiva
+  3. Patín de guía sin lubricación
+  4. Cuerpo extraño en guía lineal
+Diagnóstico:
+  1. Mover eje manualmente en modo JOG a baja velocidad
+  2. Escuchar y localizar origen del ruido
+  3. Medir holgura del eje con comparador de caratula (máx 0.01mm)
+  4. Verificar que patines tienen lubricación (color de la grasa debe ser amarillo)
+Solución:
+  1. Limpiar guías con gasolina blanca
+  2. Relubricar con grasa Mobilux EP2
+  3. Si persiste ruido — sustituir rodamiento de guía
+Costo rodamiento guía lineal: $80-$250 USD según serie
+
+PROBLEMA: PÉRDIDA DE POSICIÓN EN MECANIZADO
+Síntomas: Dimensiones incorrectas, escalones en la pieza
+Causas:
+  1. Error de encoder acumulado
+  2. Holgura en tornillo de bolas
+  3. Desgaste de la herramienta
+  4. Vibraciones excesivas durante corte
+Diagnóstico:
+  1. Ejecutar ciclo de referencia (Home) al inicio de cada turno
+  2. Verificar compensación de holgura en parámetros
+  3. Mecanizar pieza de prueba y medir dimensiones
+  4. Comparar con valores nominales del programa
+
+================================================================================
+SECCIÓN 5: MANTENIMIENTO PREVENTIVO
+================================================================================
+
+DIARIO (cada 8 horas):
+  - Verificar nivel de aceite de lubricación de guías
+  - Limpiar virutas del área de trabajo
+  - Verificar nivel de refrigerante
+  - Inspección visual de herramientas
+
+SEMANAL:
+  - Limpiar filtros de refrigerante
+  - Verificar presión de aire comprimido (6 bar)
+  - Lubricar cambiador de herramientas
+  - Verificar ajuste de mordazas del chuck
+
+MENSUAL:
+  - Cambiar aceite de la unidad de lubricación
+  - Verificar alineación de ejes con nivel de precisión
+  - Limpiar armario eléctrico con aire comprimido
+  - Verificar par de apriete de tornillos estructurales
+
+ANUAL:
+  - Calibración geométrica completa (laser tracker)
+  - Sustitución de filtros del sistema hidráulico
+  - Revisión de rodamientos del husillo
+  - Actualización del software del CNC
+

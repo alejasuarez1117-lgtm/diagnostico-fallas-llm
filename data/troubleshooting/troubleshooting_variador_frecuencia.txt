@@ -1,0 +1,167 @@
+GUÍA DE TROUBLESHOOTING — VARIADORES DE FRECUENCIA
+Aplicable a: ABB ACS550, Siemens G120, Allen Bradley PowerFlex, Schneider Altivar
+Versión: 2024
+
+================================================================================
+SECCIÓN 1: CÓDIGOS DE FALLA COMUNES
+================================================================================
+
+FALLA: F001 — OVERCURRENT (SOBRECORRIENTE)
+Descripción: La corriente del motor supera el límite configurado
+Límite típico: 150-200% de la corriente nominal
+Causas:
+  1. Carga mecánica excesiva — banda o conveyor bloqueado
+  2. Tiempo de aceleración muy corto
+  3. Cortocircuito en el motor o el cable
+  4. Motor demasiado pequeño para la aplicación
+  5. Temperatura del motor alta — reduce su eficiencia
+Diagnóstico:
+  1. Medir corriente del motor con pinza amperimétrica
+  2. Verificar que la carga mecánica se mueve libremente
+  3. Medir resistencia de aislamiento del motor (> 1 MΩ con megóhmetro)
+  4. Verificar temperatura del motor (máx 80°C en carcasa)
+Solución:
+  1. Aumentar tiempo de rampa de aceleración (parámetro típico ACC TIME)
+  2. Verificar y eliminar bloqueos mecánicos
+  3. Reducir carga a valores nominales
+  4. Sustituir motor si aislamiento < 1 MΩ
+Código de reset: Corregir causa → botón RESET en panel o entrada digital de reset
+
+FALLA: F002 — OVERVOLTAGE (SOBREVOLTAJE EN BUS DC)
+Descripción: Voltaje del bus DC supera el límite (típico 800V en variadores 480V)
+Causas:
+  1. Desaceleración muy rápida — energía regenerativa no disipada
+  2. Voltaje de red muy alto
+  3. Resistencia de frenado defectuosa o desconectada
+  4. Inercia de la carga muy alta
+Diagnóstico:
+  1. Medir voltaje de red en entrada del variador
+  2. Verificar conexión de la resistencia de frenado
+  3. Revisar parámetro de tiempo de desaceleración
+Solución:
+  1. Aumentar tiempo de rampa de desaceleración (DEC TIME)
+  2. Instalar o verificar resistencia de frenado
+  3. Reducir voltaje de red con transformador si > 480V +10%
+
+FALLA: F003 — UNDERVOLTAGE (BAJO VOLTAJE)
+Descripción: Voltaje del bus DC por debajo del mínimo (típico < 400V)
+Causas:
+  1. Caída de tensión en la red eléctrica
+  2. Corte momentáneo de energía
+  3. Fusible de entrada fundido
+  4. Contactor de entrada abierto
+Diagnóstico:
+  1. Medir voltaje en bornes de entrada del variador L1, L2, L3
+  2. Verificar fusibles de entrada con multímetro
+  3. Verificar contactor de entrada — debe estar cerrado durante operación
+Solución:
+  1. Corregir problema en la red eléctrica
+  2. Reemplazar fusibles fundidos (usar solo fusibles del tipo especificado)
+  3. Verificar bobina del contactor — medir resistencia (típico 50-200 Ω)
+
+FALLA: F004 — OVERTEMPERATURE (SOBRETEMPERATURA)
+Descripción: Temperatura interna del variador supera el límite (típico 85°C)
+Causas:
+  1. Temperatura ambiente muy alta (máx 40°C para la mayoría de variadores)
+  2. Filtros de ventilación tapados con polvo
+  3. Ventilador interno defectuoso
+  4. Ciclo de trabajo excesivo — variador sin tiempo de enfriamiento
+  5. Espacio insuficiente alrededor del variador
+Diagnóstico:
+  1. Medir temperatura ambiente con termómetro
+  2. Verificar estado de los filtros de ventilación
+  3. Escuchar si el ventilador interno está funcionando
+  4. Verificar espacio libre: mínimo 100mm arriba y abajo del variador
+Solución:
+  1. Limpiar filtros con aire comprimido (cada 3 meses en ambientes sucios)
+  2. Instalar ventilación forzada en el tablero
+  3. Reemplazar ventilador interno si no gira
+  4. Reducir temperatura ambiente con aire acondicionado
+
+FALLA: F005 — GROUND FAULT (FALLA A TIERRA)
+Descripción: Corriente de fuga a tierra detectada
+Causas:
+  1. Aislamiento del motor degradado
+  2. Cable del motor dañado — contacto con tierra
+  3. Humedad en el motor o en el tablero
+Diagnóstico:
+  1. Medir resistencia de aislamiento del motor con megóhmetro (500V DC)
+  2. Valor aceptable: > 1 MΩ (motor en frío, desconectado del variador)
+  3. Valor de alarma: 0.5 MΩ - 1 MΩ
+  4. Valor crítico: < 0.5 MΩ — no operar el motor
+  5. Inspeccionar cable del motor buscando daños en el aislamiento
+Solución:
+  1. Secar el motor si hay humedad (horno a 80°C por 8 horas)
+  2. Reemplazar cable del motor si está dañado
+  3. Si aislamiento < 0.5 MΩ: rebobinar o reemplazar motor
+
+================================================================================
+SECCIÓN 2: PROBLEMAS DE COMUNICACIÓN
+================================================================================
+
+PROBLEMA: PÉRDIDA DE COMUNICACIÓN CON PLC
+Síntomas: Variador no responde a comandos del PLC, falla de bus
+Causas:
+  1. Cable de comunicación dañado o desconectado
+  2. Terminación de bus incorrecta
+  3. Dirección de nodo duplicada
+  4. Velocidad de comunicación incorrecta
+Diagnóstico:
+  1. Verificar LEDs de comunicación en el variador
+  2. Verificar continuidad del cable de comunicación
+  3. Verificar que la terminación de bus está en el último nodo
+  4. Verificar dirección de nodo en parámetros del variador
+Solución:
+  1. Reconectar cable de comunicación
+  2. Instalar resistencia de terminación de 120Ω en último nodo
+  3. Asignar dirección de nodo única (1-126 en Profibus)
+  4. Sincronizar velocidad de comunicación PLC-variador
+
+================================================================================
+SECCIÓN 3: PUESTA EN MARCHA Y CONFIGURACIÓN
+================================================================================
+
+PARÁMETROS BÁSICOS A CONFIGURAR:
+  1. Voltaje nominal del motor (nameplate voltage)
+  2. Corriente nominal del motor (nameplate current)
+  3. Frecuencia nominal (50Hz o 60Hz)
+  4. Velocidad nominal en RPM
+  5. Número de polos del motor
+  6. Tiempo de aceleración (típico 5-30 segundos)
+  7. Tiempo de desaceleración (típico 5-30 segundos)
+  8. Frecuencia mínima (típico 5-10 Hz)
+  9. Frecuencia máxima (típico 50-60 Hz)
+  10. Modo de control (V/F o vector de flujo)
+
+PRUEBA DE AUTOIDENTIFICACIÓN DEL MOTOR:
+  1. Ingresar todos los datos de la placa del motor
+  2. Activar función de autoidentificación (ID Run)
+  3. Asegurarse de que el motor está desacoplado de la carga
+  4. El variador aplica señales de prueba al motor (dura 30-60 segundos)
+  5. Verificar que los parámetros calculados son razonables
+
+================================================================================
+SECCIÓN 4: MANTENIMIENTO DEL VARIADOR
+================================================================================
+
+SEMESTRAL:
+  - Limpiar filtros de ventilación con aire comprimido
+  - Verificar ajuste de conexiones en borneras (par 2-4 Nm)
+  - Verificar estado de los condensadores del bus DC (buscar abultamiento)
+  - Medir resistencia de aislamiento del motor
+
+ANUAL:
+  - Reemplazar ventilador interno si > 5 años de servicio
+  - Verificar voltaje del bus DC bajo carga nominal
+  - Actualizar firmware si hay versión disponible
+  - Realizar backup de parámetros en memoria USB
+
+CADA 5 AÑOS:
+  - Reemplazar condensadores del bus DC
+  - Revisión completa por técnico certificado del fabricante
+
+REGISTRO DE MANTENIMIENTO:
+  - Anotar fecha, técnico, trabajo realizado y lecturas obtenidas
+  - Guardar backup de parámetros después de cada modificación
+  - Registrar horas de operación acumuladas
+

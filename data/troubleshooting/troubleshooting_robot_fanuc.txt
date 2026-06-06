@@ -1,0 +1,192 @@
+GUÍA DE TROUBLESHOOTING — ROBOT FANUC SERIE R-30iB
+Aplicable a: Fanuc R-30iB, R-30iB Mate, R-30iB Plus
+Versión: 2024
+
+================================================================================
+SECCIÓN 1: ALARMAS DE SERVO (SRVO)
+================================================================================
+
+ALARMA: SRVO-001 — OPERATOR PANEL E-STOP
+Descripción: Paro de emergencia activado desde el panel del operador
+Causas:
+  1. Botón E-STOP del panel presionado
+  2. Cable del panel roto o desconectado
+  3. Fallo en la tarjeta del panel de operador
+Procedimiento:
+  1. Verificar estado visual del botón E-STOP — debe estar liberado (girar en sentido horario)
+  2. Revisar cable plano del panel de operador
+  3. Verificar LEDs del panel — LED verde = OK, LED rojo = fallo
+  4. Reset: liberar E-STOP → FAULT RESET en teach pendant
+  5. Si persiste: verificar F1 en tarjeta principal (fusible 5A)
+
+ALARMA: SRVO-002 — TEACH PENDANT E-STOP
+Descripción: E-STOP activado desde el teach pendant
+Causas:
+  1. Botón E-STOP del teach pendant presionado
+  2. Cable del teach pendant dañado
+  3. Switch del teach pendant defectuoso
+Procedimiento:
+  1. Liberar botón E-STOP del teach pendant
+  2. Verificar cable del teach pendant — buscar cortes o dobleces
+  3. Conectar/desconectar teach pendant y probar
+  4. Verificar continuidad del cable con multímetro (pines 1-2: 0 ohm en reposo)
+
+ALARMA: SRVO-003 — DEADMAN SWITCH RELEASED
+Descripción: Switch hombre muerto liberado durante modo T1 o T2
+Causas:
+  1. Operador soltó el switch de habilitación durante movimiento
+  2. Switch defectuoso
+Procedimiento:
+  1. Normal en operación — mantener presionado el switch de habilitación
+  2. Si ocurre en automático: verificar que el selector está en AUTO
+  3. Sustituir teach pendant si switch falla constantemente
+
+ALARMA: SRVO-023 — STOP ERROR EXCESS (EJE J1-J6)
+Descripción: Error de posición excesivo durante parada
+Causas:
+  1. Carga excesiva en el brazo
+  2. Colisión con obstáculo
+  3. Parámetros de aceleración muy altos
+  4. Encoder del eje dañado
+Procedimiento:
+  1. Verificar que no hay obstáculos en el área de trabajo
+  2. Verificar carga en el flange (no exceder carga nominal del robot)
+  3. Reducir parámetro de aceleración en 20% (MENU → SETUP → Motion)
+  4. Verificar datos del encoder (MENU → STATUS → Axis)
+  5. Si persiste: calibrar el eje afectado
+
+ALARMA: SRVO-062 — BZAL ALARM (EJE J1-J6)
+Descripción: Alarma de batería del encoder — datos de posición perdidos
+Causas:
+  1. Batería del encoder descargada (vida útil 2-3 años)
+  2. Batería desconectada durante mantenimiento
+  3. Encoder dañado
+Procedimiento:
+  1. Verificar voltaje de batería (debe ser > 3V) — ubicación: caja de baterías en base
+  2. Sustituir batería CR17335SE o equivalente
+  3. IMPORTANTE: No apagar el robot durante sustitución de batería
+  4. Después de cambiar batería: realizar calibración completa (MASTERING)
+  5. Procedimiento de mastering: MENU → SYSTEM → Master/Cal → Single Axis Master
+Nota: Si se apagó el robot con batería descargada se requiere mastering completo
+
+ALARMA: SRVO-075 — PULSE MISMATCH (EJE J1-J6)
+Descripción: Discrepancia entre posición del encoder y posición esperada
+Causas:
+  1. Robot movido manualmente con potencia apagada
+  2. Colisión que desplazó el eje
+  3. Pérdida de datos del encoder
+Procedimiento:
+  1. Verificar posición actual del robot visualmente
+  2. Ejecutar mastering de eje único si la diferencia es pequeña (< 5°)
+  3. Ejecutar mastering completo si diferencia es grande
+  4. Registrar posición de mastering para referencia futura
+
+================================================================================
+SECCIÓN 2: ALARMAS DE SISTEMA (SYST)
+================================================================================
+
+ALARMA: SYST-001 — CONTROLLER SHUTDOWN
+Descripción: El controlador se apagó de forma anormal
+Causas:
+  1. Corte de energía durante operación
+  2. Sobrecalentamiento del controlador
+  3. Fallo en fuente de poder
+Procedimiento:
+  1. Verificar temperatura del armario del controlador (máx 45°C)
+  2. Verificar filtros de ventilación — limpiar si están sucios
+  3. Verificar voltaje de entrada (200V ±10%)
+  4. Revisar log de errores: MENU → ALARM → History
+  5. Reiniciar controlador en frío (apagar 5 min, encender)
+
+ALARMA: SYST-011 — MEMORY FULL
+Descripción: Memoria del controlador llena
+Causas:
+  1. Demasiados programas almacenados
+  2. Archivo de log muy grande
+Procedimiento:
+  1. Hacer backup de programas en memoria USB
+  2. Eliminar programas no utilizados
+  3. Limpiar archivo de alarmas antiguas
+  4. Verificar espacio libre: MENU → FILE → Memory
+
+================================================================================
+SECCIÓN 3: ALARMAS DE INTERFERENCIA (INTP)
+================================================================================
+
+ALARMA: INTP-103 — MOTION PROGRAM ERROR
+Descripción: Error en el programa de movimiento
+Causas:
+  1. Instrucción incorrecta en el programa
+  2. Posición fuera del rango de trabajo
+  3. Velocidad programada inválida
+Procedimiento:
+  1. Revisar línea del programa que causó el error
+  2. Verificar que las posiciones están dentro del rango de trabajo
+  3. Verificar sintaxis del programa (MENU → PROGRAM → Edit)
+  4. Probar en modo T1 a baja velocidad antes de ejecutar en AUTO
+
+================================================================================
+SECCIÓN 4: PROBLEMAS MECÁNICOS
+================================================================================
+
+PROBLEMA: VIBRACIÓN EXCESIVA EN EJE J2
+Síntomas: Oscilación visible, ruido metálico, imprecisión en posicionamiento
+Causas:
+  1. Reductor del eje J2 desgastado
+  2. Parámetros de ganancia muy altos
+  3. Carga excesiva en el brazo
+  4. Lubricación insuficiente en el reductor
+Diagnóstico:
+  1. Ejecutar programa de prueba a 10% de velocidad — observar si vibra
+  2. Aumentar velocidad gradualmente hasta 100%
+  3. Medir backlash del eje (máx 0.1mm a 1m del flange)
+  4. Verificar nivel de aceite del reductor (Mobil SHC 634)
+  5. Revisar parámetro KP (ganancia proporcional) del servo J2
+Solución:
+  1. Si vibra a baja velocidad: reducir ganancia KP en 10-20%
+  2. Si backlash excesivo: ajustar o sustituir reductor
+  3. Cambio de aceite reductor: cada 3,000 horas o 1 año
+
+PROBLEMA: EL ROBOT NO ALCANZA LA POSICIÓN CORRECTA
+Síntomas: Error de posición repetitivo, piezas fuera de tolerancia
+Causas:
+  1. Mastering incorrecto
+  2. Herramienta (TCP) mal calibrada
+  3. Desgaste mecánico en reductor
+  4. Temperatura elevada del brazo
+Diagnóstico:
+  1. Verificar TCP con procedimiento de 3 puntos
+  2. Ejecutar programa de verificación de mastering
+  3. Medir temperatura del brazo con termómetro (máx 50°C en operación continua)
+  4. Comparar posición actual vs posición de mastering registrada
+Solución:
+  1. Recalibrar TCP
+  2. Realizar mastering completo en posición cero
+
+================================================================================
+SECCIÓN 5: MANTENIMIENTO PREVENTIVO
+================================================================================
+
+DIARIO:
+  - Inspección visual del brazo — buscar daños, fugas de aceite
+  - Verificar cables del teach pendant
+  - Limpiar área de trabajo
+  - Verificar que no hay obstáculos en el área de trabajo
+
+MENSUAL (cada 250 horas):
+  - Verificar apriete de tornillos en flange (par 25 Nm)
+  - Verificar estado de cables internos
+  - Limpiar filtros del controlador
+  - Verificar voltaje de baterías de encoder (> 3.0V)
+
+SEMESTRAL (cada 1,500 horas):
+  - Cambio de grasa en ejes J4, J5, J6 (Molywhite RE No. 00)
+  - Verificar holgura en todos los ejes
+  - Calibración completa de TCP
+
+ANUAL (cada 3,000 horas):
+  - Cambio de aceite en reductores J1, J2, J3 (Mobil SHC 634)
+  - Sustitución de baterías de encoder
+  - Verificación geométrica completa
+  - Actualización de software del controlador
+
